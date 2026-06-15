@@ -11,6 +11,8 @@ app.use(cors({
   origin: [
     'http://localhost:5173',
     'http://localhost:5174',
+    'https://client-ten-delta-83.vercel.app',
+    'https://admin-vert-one-66.vercel.app',
     process.env.CLIENT_URL,
     process.env.ADMIN_URL,
   ].filter(Boolean),
