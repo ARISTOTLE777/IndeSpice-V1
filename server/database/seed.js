@@ -6,8 +6,8 @@ console.log('Seeding IndeSpice database...\n');
 db.exec('DELETE FROM products');
 db.exec('DELETE FROM shop_info');
 
-// Reset autoincrement counters
-db.exec("DELETE FROM sqlite_sequence WHERE name='products'");
+// Reset autoincrement counters (may not exist on fresh DB)
+try { db.exec("DELETE FROM sqlite_sequence WHERE name='products'"); } catch(e) {}
 
 console.log('Cleared existing data.');
 
