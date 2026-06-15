@@ -1,0 +1,108 @@
+/* Home page */
+.home__products {
+  background: var(--bg-primary);
+}
+
+.home__products-cta {
+  text-align: center;
+  margin-top: var(--spacing-3xl);
+}
+
+/* Features */
+.home__features {
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+.home__features::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+}
+
+.home__features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-xl);
+}
+
+.home__feature-card {
+  text-align: center;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-normal);
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.home__feature-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.home__feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--accent-gold-light);
+  color: var(--accent-gold);
+  margin-bottom: var(--spacing-lg);
+}
+
+.home__feature-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-primary);
+}
+
+.home__feature-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* CTA Banner */
+.home__cta-banner {
+  padding: var(--spacing-4xl) 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 50%, rgba(200, 149, 60, 0.08) 0%, transparent 60%),
+    var(--bg-primary);
+}
+
+.home__cta-content {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.home__cta-content h2 {
+  margin-bottom: var(--spacing-md);
+}
+
+.home__cta-content p {
+  margin-bottom: var(--spacing-xl);
+  font-size: 1.05rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .home__features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .home__features-grid { grid-template-columns: 1fr; }
+}

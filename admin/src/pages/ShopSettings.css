@@ -1,0 +1,96 @@
+/* ── Shop Settings ───────────────────────────────── */
+.shop-settings {
+  max-width: 800px;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ── Hours Grid ──────────────────────────────────── */
+.hours-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hours-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  gap: 16px;
+}
+
+.hours-day {
+  font-weight: 500;
+  font-size: 0.9rem;
+  min-width: 100px;
+}
+
+.hours-inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hours-inputs input[type="time"] {
+  width: 130px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.hours-separator {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* ── Social Label ────────────────────────────────── */
+.social-label {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Maps Preview ────────────────────────────────── */
+.maps-preview {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+/* ── Save Bar ────────────────────────────────────── */
+.save-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.save-bar .btn {
+  min-width: 160px;
+}
+
+/* ── Spin animation ──────────────────────────────── */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 640px) {
+  .hours-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hours-inputs input[type="time"] {
+    width: 110px;
+  }
+
+  .save-bar {
+    justify-content: stretch;
+  }
+
+  .save-bar .btn {
+    width: 100%;
+  }
+}

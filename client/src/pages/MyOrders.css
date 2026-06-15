@@ -1,0 +1,381 @@
+.myorders-page {
+  padding: calc(var(--navbar-height) + var(--spacing-2xl)) 0 var(--spacing-4xl);
+  min-height: 100vh;
+}
+
+/* ── Login Card ───────────────────────────────── */
+.myorders-login {
+  max-width: 480px;
+  margin: 60px auto 0;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3xl) var(--spacing-2xl);
+}
+
+.myorders-login__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent-gold-light);
+  color: var(--accent-gold);
+  margin-bottom: var(--spacing-lg);
+}
+
+.myorders-login h1 {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.6rem;
+}
+
+.myorders-login p {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+}
+
+.myorders-login__form {
+  text-align: left;
+}
+
+.myorders-login__form .btn {
+  width: 100%;
+  margin-top: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Password toggle */
+.input-password-wrapper {
+  position: relative;
+}
+
+.input-password-wrapper .input {
+  padding-right: 44px;
+}
+
+.input-password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-fast);
+}
+
+.input-password-toggle:hover {
+  color: var(--accent-gold);
+}
+
+/* Error box */
+.form-error-box {
+  padding: 10px 14px;
+  background: rgba(192, 57, 43, 0.12);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+  border-radius: var(--radius-sm);
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: var(--spacing-sm);
+}
+
+/* Auth mode switch */
+.myorders-login__switch {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+.myorders-login__switch p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.myorders-login__switch button {
+  background: none;
+  border: none;
+  color: var(--accent-gold);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.myorders-login__switch button:hover {
+  color: var(--accent-gold-hover);
+}
+
+/* Inline spinner */
+.spinner-inline {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Header ───────────────────────────────────── */
+.myorders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.myorders-header h1 {
+  margin-bottom: 4px;
+}
+
+.myorders-greeting {
+  color: var(--accent-gold);
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.myorders-phone {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ── Order List ───────────────────────────────── */
+.myorders-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* ── Order Card ───────────────────────────────── */
+.myorder-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  transition: border-color var(--transition-fast);
+}
+
+.myorder-card:hover {
+  border-color: rgba(200, 149, 60, 0.3);
+}
+
+.myorder-card--skeleton {
+  padding: var(--spacing-xl);
+}
+
+.myorder-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-lg);
+}
+
+.myorder-card__id {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--accent-gold);
+}
+
+.myorder-card__date {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.myorder-card__badges {
+  display: flex;
+  gap: 6px;
+}
+
+.myorder-card__badges .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+
+/* ── Progress Bar ─────────────────────────────── */
+.myorder-progress {
+  display: flex;
+  align-items: flex-start;
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md) 0;
+}
+
+.myorder-progress__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.myorder-progress__dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.myorder-progress__step--active .myorder-progress__dot {
+  background: rgba(200, 149, 60, 0.15);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.myorder-progress__step--current .myorder-progress__dot {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #0f1a0f;
+  box-shadow: 0 0 12px rgba(200, 149, 60, 0.4);
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 8px rgba(200, 149, 60, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(200, 149, 60, 0.6); }
+}
+
+.myorder-progress__label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.myorder-progress__step--active .myorder-progress__label {
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+
+.myorder-progress__line {
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 18px);
+  width: calc(100% - 36px);
+  height: 2px;
+  background: var(--border-color);
+}
+
+.myorder-progress__line--filled {
+  background: var(--accent-gold);
+}
+
+/* ── Delivery Estimate ────────────────────────── */
+.myorder-card__delivery {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(200, 149, 60, 0.08);
+  border: 1px solid rgba(200, 149, 60, 0.15);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.myorder-card__delivery--pending {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-color);
+}
+
+/* ── Items List ───────────────────────────────── */
+.myorder-card__items {
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--spacing-md);
+}
+
+.myorder-card__item {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.88rem;
+}
+
+.myorder-card__item span:first-child {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.myorder-card__item-qty {
+  color: var(--text-muted);
+  margin-right: var(--spacing-md);
+  font-size: 0.82rem;
+}
+
+.myorder-card__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+  font-weight: 600;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 600px) {
+  .myorders-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .myorder-progress__label {
+    font-size: 0.6rem;
+  }
+
+  .myorder-progress__dot {
+    width: 26px;
+    height: 26px;
+  }
+
+  .myorder-progress__dot svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .myorder-progress__line {
+    top: 13px;
+    left: calc(50% + 15px);
+    width: calc(100% - 30px);
+  }
+}
