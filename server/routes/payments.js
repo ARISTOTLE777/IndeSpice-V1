@@ -1,19 +1,33 @@
 const express = require('express');
 const crypto = require('crypto');
-const Razorpay = require('razorpay');
 const db = require('../database/db');
 const authMiddleware = require('../middleware/auth');
 
 const router = express.Router();
 
-// Initialize Razorpay instance
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET
-});
+// Initialize Razorpay only if keys are configured
+let razorpay = null;
+try {
+  if (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) {
+    const Razorpay = require('razorpay');
+    razorpay = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID,
+      key_secret: process.env.RAZORPAY_KEY_SECRET
+    });
+    console.log('   Razorpay: configured ✓');
+  } else {
+    console.log('   Razorpay: not configured (online payments disabled)');
+  }
+} catch(e) {
+  console.log('   Razorpay: failed to initialize -', e.message);
+}
 
 // POST /api/payments/create-order — Create Razorpay order
 router.post('/create-order', async (req, res) => {
+  if (!razorpay) {
+    return res.status(503).json({ success: false, message: 'Online payments are not configured. Please use Cash on Delivery.' });
+  }
+
   try {
     const { amount, order_id } = req.body;
 
@@ -38,7 +52,6 @@ router.post('/create-order', async (req, res) => {
 
     const razorpayOrder = await razorpay.orders.create(options);
 
-    // If we have an internal order_id, link the Razorpay order to it
     if (order_id) {
       db.prepare('UPDATE orders SET razorpay_order_id = ? WHERE order_id = ?')
         .run(razorpayOrder.id, order_id);
@@ -57,6 +70,10 @@ router.post('/create-order', async (req, res) => {
 
 // POST /api/payments/verify — Verify Razorpay payment signature
 router.post('/verify', (req, res) => {
+  if (!razorpay) {
+    return res.status(503).json({ success: false, message: 'Online payments are not configured.' });
+  }
+
   try {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, order_id } = req.body;
 
@@ -67,7 +84,6 @@ router.post('/verify', (req, res) => {
       });
     }
 
-    // Verify signature using HMAC SHA256
     const body = razorpay_order_id + '|' + razorpay_payment_id;
     const expectedSignature = crypto
       .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
@@ -77,7 +93,6 @@ router.post('/verify', (req, res) => {
     const isAuthentic = expectedSignature === razorpay_signature;
 
     if (isAuthentic) {
-      // Update order payment status
       if (order_id) {
         db.prepare(`
           UPDATE orders
@@ -85,28 +100,17 @@ router.post('/verify', (req, res) => {
               razorpay_order_id = @razorpay_order_id,
               razorpay_payment_id = @razorpay_payment_id
           WHERE order_id = @order_id
-        `).run({
-          razorpay_order_id,
-          razorpay_payment_id,
-          order_id
-        });
+        `).run({ razorpay_order_id, razorpay_payment_id, order_id });
       }
 
-      res.json({
-        success: true,
-        message: 'Payment verified successfully'
-      });
+      res.json({ success: true, message: 'Payment verified successfully' });
     } else {
-      // Mark payment as failed if order_id provided
       if (order_id) {
         db.prepare("UPDATE orders SET payment_status = 'failed' WHERE order_id = ?")
           .run(order_id);
       }
 
-      res.status(400).json({
-        success: false,
-        message: 'Payment verification failed. Invalid signature.'
-      });
+      res.status(400).json({ success: false, message: 'Payment verification failed. Invalid signature.' });
     }
   } catch (err) {
     console.error('Error verifying payment:', err);
@@ -125,11 +129,7 @@ router.get('/', authMiddleware, (req, res) => {
       ORDER BY created_at DESC
     `).all();
 
-    res.json({
-      success: true,
-      count: orders.length,
-      transactions: orders
-    });
+    res.json({ success: true, count: orders.length, transactions: orders });
   } catch (err) {
     console.error('Error fetching payment transactions:', err);
     res.status(500).json({ success: false, message: 'Failed to fetch payment transactions' });
