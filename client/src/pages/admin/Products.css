@@ -1,0 +1,94 @@
+/* ── Products Page ───────────────────────────────── */
+.products-page {
+  animation: fadeIn 0.3s ease;
+}
+
+/* ── Product Name Cell ───────────────────────────── */
+.product-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-name {
+  font-weight: 500;
+}
+
+/* ── Actions ─────────────────────────────────────── */
+.actions-cell {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-icon-danger {
+  color: var(--text-secondary) !important;
+}
+
+.btn-icon-danger:hover {
+  background: var(--danger-light) !important;
+  color: var(--danger) !important;
+}
+
+/* ── Stock Indicators ────────────────────────────── */
+.stock-out {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.stock-low {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* ── Thumbnail Placeholder ───────────────────────── */
+.thumbnail-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+}
+
+/* ── Image Upload ────────────────────────────────── */
+.image-upload-area {
+  position: relative;
+}
+
+.file-input-hidden {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.file-input-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  transition: all var(--transition);
+  margin-bottom: 0 !important;
+}
+
+.file-input-label:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: var(--accent-green-light);
+}
+
+/* ── Amount Cell ─────────────────────────────────── */
+.amount-cell {
+  font-weight: 600;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}

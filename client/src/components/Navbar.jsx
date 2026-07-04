@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { ShoppingCart, Menu, X, User, Package } from 'lucide-react';
+import { ShoppingCart, Menu, X, User, Package, Shield } from 'lucide-react';
 import { useCart } from '../context/CartContext.jsx';
 import { useCustomer } from '../context/CustomerContext.jsx';
+import { useAdminAuth } from '../admin/context/AdminAuthContext.jsx';
 import './Navbar.css';
 
 export default function Navbar() {
   const { cartCount } = useCart();
   const { customer, isLoggedIn } = useCustomer();
+  const { isAuthenticated: isAdmin } = useAdminAuth();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -39,8 +41,7 @@ export default function Navbar() {
     <nav className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
         <Link to="/" className="navbar__logo" onClick={closeMobileMenu}>
-          <span className="navbar__logo-icon">🌿</span>
-          <span className="navbar__logo-text">IndeSpice</span>
+          <img src="/logo.png" alt="IndeSpice" className="navbar__logo-img" style={{ height: '60px', objectFit: 'contain' }} />
         </Link>
 
         <ul className="navbar__links hide-mobile">
@@ -73,6 +74,12 @@ export default function Navbar() {
                 <span className="navbar__user-name">Track Order</span>
               </>
             )}
+          </Link>
+
+          {/* Admin Panel link */}
+          <Link to="/admin" className="navbar__admin-link hide-mobile" onClick={closeMobileMenu}>
+            <Shield size={16} />
+            <span>Admin</span>
           </Link>
 
           <Link to="/cart" className="navbar__cart" onClick={closeMobileMenu}>
@@ -116,6 +123,17 @@ export default function Navbar() {
               onClick={closeMobileMenu}
             >
               {isLoggedIn ? '📦 My Orders' : '📦 Track Order'}
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/admin"
+              className={({ isActive }) =>
+                `navbar__mobile-link navbar__mobile-link--admin${isActive ? ' navbar__mobile-link--active' : ''}`
+              }
+              onClick={closeMobileMenu}
+            >
+              🛡️ Admin Panel
             </NavLink>
           </li>
           <li>

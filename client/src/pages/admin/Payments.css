@@ -1,0 +1,51 @@
+/* ── Payments Page ───────────────────────────────── */
+.payments-page {
+  animation: fadeIn 0.3s ease;
+}
+
+/* ── Summary Grid ────────────────────────────────── */
+.payments-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* ── Payment ID Cell ─────────────────────────────── */
+.payment-id-cell {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.8rem !important;
+  color: var(--text-secondary) !important;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-id-cell {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.82rem !important;
+  color: var(--accent-green) !important;
+  font-weight: 600;
+}
+
+.customer-name-cell {
+  font-weight: 500;
+}
+
+.amount-cell {
+  font-weight: 600;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 900px) {
+  .payments-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .payments-summary {
+    grid-template-columns: 1fr;
+  }
+}

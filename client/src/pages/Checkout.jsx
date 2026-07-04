@@ -269,7 +269,7 @@ export default function Checkout() {
 
               <div className="form-group">
                 <label htmlFor="phone">Phone Number *</label>
-                <input id="phone" name="phone" className="input" placeholder="9876543210" value={form.phone} onChange={handleChange} />
+                <input id="phone" name="phone" className="input" placeholder="9811515650" value={form.phone} onChange={handleChange} />
                 {errors.phone && <span className="form-error">{errors.phone}</span>}
               </div>
 

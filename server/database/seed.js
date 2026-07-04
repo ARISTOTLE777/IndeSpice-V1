@@ -87,11 +87,11 @@ const insertShop = db.prepare(`
 
 insertShop.run({
   shop_name: 'IndeSpice - Premium Spices & Dry Fruits',
-  address: 'Shop No. 42, Chandni Chowk, Old Delhi, Delhi 110006',
-  phone: '+91 98765 43210',
-  email: 'contact@indespice.com',
-  latitude: 28.6506,
-  longitude: 77.2334,
+  address: 'Ghaziabad, Uttar Pradesh, India',
+  phone: '+91 98115 15650',
+  email: 'indespiceghaziabad@gmail.com',
+  latitude: 28.6686944,
+  longitude: 77.4519167,
   opening_hours: JSON.stringify({
     monday: '9:00 AM - 8:00 PM',
     tuesday: '9:00 AM - 8:00 PM',

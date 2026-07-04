@@ -40,7 +40,7 @@ export default function Location() {
     : null;
 
   const mapSrc = shopInfo?.map_embed 
-    || `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.5!2d${shopInfo?.longitude || 77.2334}!3d${shopInfo?.latitude || 28.6506}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM5JzAyLjIiTiA3N8KwMTQnMDAuMiJF!5e0!3m2!1sen!2sin!4v1234567890`;
+    || `https://maps.google.com/maps?q=${shopInfo?.latitude || 28.6686944},${shopInfo?.longitude || 77.4519167}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <div className={`location-page ${visible ? 'visible' : ''}`}>
@@ -91,7 +91,7 @@ export default function Location() {
                     <div className="info-icon"><MapPin size={20} /></div>
                     <div>
                       <h4>Address</h4>
-                      <p>{shopInfo?.address || 'Shop No. 42, Chandni Chowk, Old Delhi, Delhi 110006'}</p>
+                      <p>{shopInfo?.address || 'Ghaziabad, Uttar Pradesh, India'}</p>
                     </div>
                   </div>
 
@@ -99,7 +99,7 @@ export default function Location() {
                     <div className="info-icon"><Phone size={20} /></div>
                     <div>
                       <h4>Phone</h4>
-                      <p>{shopInfo?.phone || '+91 98765 43210'}</p>
+                      <p>{shopInfo?.phone || '+91 98115 15650'}</p>
                     </div>
                   </div>
 
@@ -107,7 +107,7 @@ export default function Location() {
                     <div className="info-icon"><Mail size={20} /></div>
                     <div>
                       <h4>Email</h4>
-                      <p>{shopInfo?.email || 'contact@indespice.com'}</p>
+                      <p>{shopInfo?.email || 'indespiceghaziabad@gmail.com'}</p>
                     </div>
                   </div>
 

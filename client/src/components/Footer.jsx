@@ -10,43 +10,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="footer__col footer__brand">
             <Link to="/" className="footer__logo">
-              <span className="footer__logo-icon">🌿</span>
-              <span className="footer__logo-text">IndeSpice</span>
+              <img src="/logo.png" alt="IndeSpice" style={{ height: '140px', objectFit: 'contain' }} />
             </Link>
-            <p className="footer__desc">
-              Bringing the finest hand-picked Indian spices and dry fruits to
-              your doorstep. Quality, authenticity, and freshness guaranteed.
-            </p>
-            <div className="footer__social">
-              <a href="#" className="footer__social-link" aria-label="Instagram"><Instagram size={18} /></a>
-              <a href="#" className="footer__social-link" aria-label="Facebook"><Facebook size={18} /></a>
-              <a href="#" className="footer__social-link" aria-label="Twitter"><Twitter size={18} /></a>
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="footer__col">
-            <h4 className="footer__col-title">Quick Links</h4>
-            <ul className="footer__links">
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/products">Products</Link></li>
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/location">Our Store</Link></li>
-              <li><Link to="/cart">Cart</Link></li>
-            </ul>
-          </div>
 
-          {/* Categories */}
-          <div className="footer__col">
-            <h4 className="footer__col-title">Categories</h4>
-            <ul className="footer__links">
-              <li><Link to="/products?category=spices">Spices</Link></li>
-              <li><Link to="/products?category=dry-fruits">Dry Fruits</Link></li>
-              <li><Link to="/products?category=seeds">Seeds</Link></li>
-              <li><Link to="/products?category=herbs">Herbs</Link></li>
-              <li><Link to="/products">All Products</Link></li>
-            </ul>
-          </div>
 
           {/* Contact */}
           <div className="footer__col">
@@ -54,15 +22,21 @@ export default function Footer() {
             <ul className="footer__contact">
               <li>
                 <MapPin size={16} />
-                <span>New Delhi, India</span>
+                <span>Ghaziabad, UP, India</span>
               </li>
               <li>
                 <Phone size={16} />
-                <span>+91 98765 43210</span>
+                <span>+91 98115 15650</span>
               </li>
               <li>
                 <Mail size={16} />
-                <span>hello@indespice.com</span>
+                <span>indespiceghaziabad@gmail.com</span>
+              </li>
+              <li>
+                <Instagram size={16} />
+                <a href="https://www.instagram.com/jharnanitin.garg?igsh=MW52bjVwemtucnluaA==" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+                  @jharnanitin.garg
+                </a>
               </li>
             </ul>
           </div>
@@ -72,11 +46,7 @@ export default function Footer() {
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
           <p>&copy; {new Date().getFullYear()} IndeSpice. All rights reserved.</p>
-          <div className="footer__payment">
-            <span>💳</span>
-            <span>🏦</span>
-            <span>📱</span>
-          </div>
+
         </div>
       </div>
     </footer>

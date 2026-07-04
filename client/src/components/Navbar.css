@@ -161,6 +161,35 @@
   animation: bounceIn 0.35s ease;
 }
 
+/* Admin Link */
+.navbar__admin-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, rgba(200, 149, 60, 0.2), rgba(200, 149, 60, 0.1));
+  border: 1px solid rgba(200, 149, 60, 0.4);
+  color: var(--accent-gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.navbar__admin-link:hover {
+  background: linear-gradient(135deg, rgba(200, 149, 60, 0.35), rgba(200, 149, 60, 0.2));
+  color: var(--accent-gold-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 12px rgba(200, 149, 60, 0.3);
+}
+
+.navbar__mobile-link--admin {
+  color: var(--accent-gold) !important;
+  font-weight: 600;
+}
+
 /* Hamburger */
 .navbar__hamburger {
   display: flex;
